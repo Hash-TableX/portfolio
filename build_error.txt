@@ -1,0 +1,389 @@
+﻿node.exe : ΓÜá 
+Warning: Next.js 
+inferred your 
+workspace root, but it 
+may not be correct.
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo 
+...
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (ΓÜá Warning:    
+ Ne...not be correc    
+t.:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+ We detected multiple 
+lockfiles and selected 
+the directory of 
+C:\Users\Harsh 
+Raj\package-lock.json 
+as the root directory.
+ To silence this 
+warning, set 
+`turbopack.root` in 
+your Next.js config, 
+or consider removing 
+one of the lockfiles 
+if it's not needed.
+   See https://nextjs.o
+rg/docs/app/api-referen
+ce/config/next-config-j
+s/turbopack#root-direct
+ory for more 
+information.
+ Detected additional 
+lockfiles: 
+   * C:\Users\Harsh Raj
+\OneDrive\Desktop\portf
+olio\package-lock.json
+
+Γû▓ Next.js 16.2.1 (Turbopack)
+
+  Creating an optimized production build ...
+Error: Can't resolve 
+'tailwindcss-animate' 
+in 'C:\Users\Harsh Raj\
+OneDrive\Desktop\portfo
+lio\src\app'
+    [2m[at 
+finishWithoutResolve 
+(C:\Users\Harsh Raj\One
+Drive\Desktop\portfolio
+\node_modules\enhanced-
+resolve\lib\Resolver.js
+:587:18)][0m
+    [2m[at 
+C:\Users\Harsh Raj\OneD
+rive\Desktop\portfolio\
+node_modules\enhanced-r
+esolve\lib\Resolver.js:
+679:14][0m
+    [2m[at 
+C:\Users\Harsh Raj\OneD
+rive\Desktop\portfolio\
+node_modules\enhanced-r
+esolve\lib\Resolver.js:
+740:5][0m
+    [2m[at eval (eval 
+at create 
+(C:\Users\Harsh Raj\One
+Drive\Desktop\portfolio
+\node_modules\tapable\l
+ib\HookCodeFactory.js:3
+1:10), 
+<anonymous>:15:1)][0m
+    [2m[at 
+C:\Users\Harsh Raj\OneD
+rive\Desktop\portfolio\
+node_modules\enhanced-r
+esolve\lib\Resolver.js:
+740:5][0m
+    [2m[at eval (eval 
+at create 
+(C:\Users\Harsh Raj\One
+Drive\Desktop\portfolio
+\node_modules\tapable\l
+ib\HookCodeFactory.js:3
+1:10), 
+<anonymous>:27:1)][0m
+    [2m[at 
+C:\Users\Harsh Raj\OneD
+rive\Desktop\portfolio\
+node_modules\enhanced-r
+esolve\lib\DescriptionF
+ilePlugin.js:89:43][0m
+    [2m[at 
+C:\Users\Harsh Raj\OneD
+rive\Desktop\portfolio\
+node_modules\enhanced-r
+esolve\lib\Resolver.js:
+740:5][0m
+    [2m[at eval (eval 
+at create 
+(C:\Users\Harsh Raj\One
+Drive\Desktop\portfolio
+\node_modules\tapable\l
+ib\HookCodeFactory.js:3
+1:10), 
+<anonymous>:15:1)][0m
+    [2m[at 
+C:\Users\Harsh Raj\OneD
+rive\Desktop\portfolio\
+node_modules\enhanced-r
+esolve\lib\Resolver.js:
+740:5][0m {
+  details: "resolve 
+'tailwindcss-animate' 
+in 'C:\\Users\\Harsh Ra
+j\\OneDrive\\Desktop\\p
+ortfolio\\src\\app'\n" 
++
+    '  Parsed request 
+is a module\n' +
+    '  using 
+description file: 
+C:\\Users\\Harsh Raj\\O
+neDrive\\Desktop\\portf
+olio\\package.json 
+(relative path: 
+./src/app)\n' +
+    '    resolve as 
+module\n' +
+    "      
+C:\\Users\\Harsh Raj\\O
+neDrive\\Desktop\\portf
+olio\\src\\app\\node_mo
+dules doesn't exist or 
+is not a directory\n" +
+    "      
+C:\\Users\\Harsh Raj\\O
+neDrive\\Desktop\\portf
+olio\\src\\node_modules
+ doesn't exist or is 
+not a directory\n" +
+    '      looking for 
+modules in 
+C:\\Users\\Harsh Raj\\O
+neDrive\\Desktop\\portf
+olio\\node_modules\n' +
+    '        single 
+file module\n' +
+    '          using 
+description file: 
+C:\\Users\\Harsh Raj\\O
+neDrive\\Desktop\\portf
+olio\\package.json 
+(relative path: ./node_
+modules/tailwindcss-ani
+mate)\n' +
+    '            no 
+extension\n' +
+    "              
+C:\\Users\\Harsh Raj\\O
+neDrive\\Desktop\\portf
+olio\\node_modules\\tai
+lwindcss-animate 
+doesn't exist\n" +
+    '            
+.js\n' +
+    "              
+C:\\Users\\Harsh Raj\\O
+neDrive\\Desktop\\portf
+olio\\node_modules\\tai
+lwindcss-animate.js 
+doesn't exist\n" +
+    '            
+.json\n' +
+    "              
+C:\\Users\\Harsh Raj\\O
+neDrive\\Desktop\\portf
+olio\\node_modules\\tai
+lwindcss-animate.json 
+doesn't exist\n" +
+    '            
+.node\n' +
+    "              
+C:\\Users\\Harsh Raj\\O
+neDrive\\Desktop\\portf
+olio\\node_modules\\tai
+lwindcss-animate.node 
+doesn't exist\n" +
+    '            
+.ts\n' +
+    "              
+C:\\Users\\Harsh Raj\\O
+neDrive\\Desktop\\portf
+olio\\node_modules\\tai
+lwindcss-animate.ts 
+doesn't exist\n" +
+    "        
+C:\\Users\\Harsh Raj\\O
+neDrive\\Desktop\\portf
+olio\\node_modules\\tai
+lwindcss-animate 
+doesn't exist\n" +
+    "      
+C:\\Users\\Harsh Raj\\O
+neDrive\\Desktop\\node_
+modules doesn't exist 
+or is not a 
+directory\n" +
+    "      
+C:\\Users\\Harsh Raj\\O
+neDrive\\node_modules 
+doesn't exist or is 
+not a directory\n" +
+    '      looking for 
+modules in 
+C:\\Users\\Harsh 
+Raj\\node_modules\n' +
+    '        single 
+file module\n' +
+    '          using 
+description file: 
+C:\\Users\\Harsh 
+Raj\\package.json 
+(relative path: ./node_
+modules/tailwindcss-ani
+mate)\n' +
+    '            no 
+extension\n' +
+    "              
+C:\\Users\\Harsh Raj\\n
+ode_modules\\tailwindcs
+s-animate doesn't 
+exist\n" +
+    '            
+.js\n' +
+    "              
+C:\\Users\\Harsh Raj\\n
+ode_modules\\tailwindcs
+s-animate.js doesn't 
+exist\n" +
+    '            
+.json\n' +
+    "              
+C:\\Users\\Harsh Raj\\n
+ode_modules\\tailwindcs
+s-animate.json doesn't 
+exist\n" +
+    '            
+.node\n' +
+    "              
+C:\\Users\\Harsh Raj\\n
+ode_modules\\tailwindcs
+s-animate.node doesn't 
+exist\n" +
+    '            
+.ts\n' +
+    "              
+C:\\Users\\Harsh Raj\\n
+ode_modules\\tailwindcs
+s-animate.ts doesn't 
+exist\n" +
+    "        
+C:\\Users\\Harsh Raj\\n
+ode_modules\\tailwindcs
+s-animate doesn't 
+exist\n" +
+    "      C:\\Users\\n
+ode_modules doesn't 
+exist or is not a 
+directory\n" +
+    "      
+C:\\node_modules 
+doesn't exist or is 
+not a directory"
+}
+
+> Build error occurred
+Error: Turbopack build 
+failed with 1 errors:
+./OneDrive/Desktop/port
+folio/src/app/globals.c
+ss
+Error evaluating 
+Node.js code
+CssSyntaxError: 
+tailwindcss: 
+C:\Users\Harsh Raj\OneD
+rive\Desktop\portfolio\
+src\app\globals.css:1:1
+: Can't resolve 
+'tailwindcss-animate' 
+in 'C:\Users\Harsh Raj\
+OneDrive\Desktop\portfo
+lio\src\app'
+    at Input.error (One
+Drive/Desktop/portfolio
+/node_modules/postcss/l
+ib/input.js:135:16) 
+[C:\Users\Harsh Raj\One
+Drive\Desktop\portfolio
+\.next\build\chunks\0gp
+n_09g-j.i._.js:4651:22]
+    at error (OneDrive/
+Desktop/portfolio/node_
+modules/postcss/lib/nod
+e.js:146:32) 
+[C:\Users\Harsh Raj\One
+Drive\Desktop\portfolio
+\.next\build\chunks\0gp
+n_09g-j.i._.js:928:38]
+    [at Object.Once 
+(C:\Users\Harsh Raj\One
+Drive\Desktop\portfolio
+\node_modules\@tailwind
+css\postcss\dist\index.
+js:10:6913)]
+    at async 
+LazyResult.runAsync (On
+eDrive/Desktop/portfoli
+o/node_modules/postcss/
+lib/lazy-result.js:293:
+11) [C:\Users\Harsh Raj
+\OneDrive\Desktop\portf
+olio\.next\build\chunks
+\0gpn_09g-j.i._.js:6214
+:21]
+    at async transform 
+(turbopack:///[turbopac
+k-node]/transforms/post
+css.ts:70:34) 
+[C:\Users\Harsh Raj\One
+Drive\Desktop\portfolio
+\.next\build\chunks\[ro
+ot-of-the-server]__0r7f
+9ka._.js:146:36]
+    at async run (turbo
+pack:///[turbopack-node
+]/child_process/evaluat
+e.ts:89:23) 
+[C:\Users\Harsh Raj\One
+Drive\Desktop\portfolio
+\.next\build\chunks\[ro
+ot-of-the-server]__0sya
+0g1._.js:443:31]
+
+Import trace:
+  Client Component 
+Browser:
+    ./OneDrive/Desktop/
+portfolio/src/app/globa
+ls.css [Client 
+Component Browser]
+    ./OneDrive/Desktop/
+portfolio/src/app/layou
+t.tsx [Server 
+Component]
+
+
+    at async transform 
+(turbopack:///[turbopac
+k-node]/transforms/post
+css.ts:70:34) 
+[C:\Users\Harsh Raj\One
+Drive\Desktop\portfolio
+\.next\build\chunks\[ro
+ot-of-the-server]__0r7f
+9ka._.js:146:36])
+    at async run (turbo
+pack:///[turbopack-node
+]/child_process/evaluat
+e.ts:89:23) 
+[C:\Users\Harsh Raj\One
+Drive\Desktop\portfolio
+\.next\build\chunks\[ro
+ot-of-the-server]__0sya
+0g1._.js:443:31])
