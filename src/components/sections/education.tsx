@@ -9,7 +9,7 @@ const education = [
     institution: "Lovely professional University",
     duration: "2023 - 2027",
     achievements: [
-      "CGPA: 8.2/10.0 (Current)",
+      "CGPA: 7.6/10.0 (Current)",
     ],
   },
   {
@@ -17,7 +17,7 @@ const education = [
     institution: "Gurukul Vidyapeeth",
     duration: "2021 - 2023",
     achievements: [
-      "Percentage: 76%",
+      "Percentage: 82%",
     ],
   },
 ];

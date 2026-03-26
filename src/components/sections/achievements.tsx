@@ -5,8 +5,8 @@ import { Star, Zap, Code } from "lucide-react";
 
 const achievements = [
   {
-    title: "Global Rank 250 in LeetCode Weekly Contest",
-    description: "Achieved a top 250 global rank out of 30,000+ participants in LeetCode Weekly Contest 400. Solved all 4 questions in under 45 minutes.",
+    title: "India Rank 1243 in LeetCode Weekly Contest",
+    description: "Achieved All-India Rank 1243 out of 10,000+ participants in Leetcode Weekly contest",
     icon: <Code size={24} />,
     color: "text-blue-500",
     bg: "bg-blue-500/10",

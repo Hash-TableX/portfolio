@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Harsh Raj — Portfolio Presentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --emerald-dim: rgba(16,185,129,0.12);
+      --bg: #0a0f1e;
+      --bg2: #0f1629;
+      --card: #111827;
+      --border: rgba(255,255,255,0.07);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #6366f1;
+      --purple: #8b5cf6;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+
+    /* ── DECK ── */
+    .deck {
+      width: 100vw; height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── SLIDE ── */
+    .slide {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 60px 80px;
+      opacity: 0;
+      transform: translateX(80px);
+      transition: opacity .55s cubic-bezier(.4,0,.2,1), transform .55s cubic-bezier(.4,0,.2,1);
+      pointer-events: none;
+    }
+    .slide.active {
+      opacity: 1; transform: translateX(0); pointer-events: auto;
+    }
+    .slide.exit {
+      opacity: 0; transform: translateX(-80px);
+    }
+
+    /* ── BG MESH ── */
+    .bg-mesh {
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(16,185,129,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(99,102,241,.10) 0%, transparent 60%),
+        var(--bg);
+    }
+    .slide > * { position: relative; z-index: 1; }
+
+    /* ── SLIDE NUMBER ── */
+    .slide-num {
+      position: fixed; top: 28px; right: 36px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px; color: var(--muted);
+      z-index: 100;
+    }
+    .slide-num span { color: var(--emerald); font-weight: 600; }
+
+    /* ── PROGRESS BAR ── */
+    .progress-bar {
+      position: fixed; bottom: 0; left: 0;
+      height: 3px; background: var(--emerald);
+      transition: width .4s ease;
+      z-index: 100;
+      box-shadow: 0 0 12px var(--emerald);
+    }
+
+    /* ── NAV BUTTONS ── */
+    .nav {
+      position: fixed; bottom: 28px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; gap: 14px; z-index: 100;
+    }
+    .nav button {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 28px;
+      border-radius: 50px;
+      font-size: 14px; font-weight: 500;
+      cursor: pointer;
+      transition: all .25s;
+      font-family: 'Inter', sans-serif;
+    }
+    .nav button:hover { background: var(--emerald-dim); border-color: var(--emerald); color: var(--emerald); }
+    .nav button:disabled { opacity: .3; pointer-events: none; }
+    .nav .dot-row { display: flex; align-items: center; gap: 8px; padding: 10px 16px; }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--border); border: 1px solid var(--border);
+      cursor: pointer; transition: all .25s;
+    }
+    .dot.active { background: var(--emerald); border-color: var(--emerald); width: 20px; border-radius: 4px; }
+
+    /* ── TIMER ── */
+    .timer {
+      position: fixed; top: 28px; left: 36px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px; color: var(--muted); z-index: 100;
+    }
+    .timer span { color: var(--emerald-light); }
+
+    /* ── SHARED ── */
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(16,185,129,.3);
+      background: rgba(16,185,129,.08);
+      color: var(--emerald-light);
+      border-radius: 50px; padding: 6px 16px;
+      font-size: 13px; font-weight: 500;
+      margin-bottom: 24px;
+    }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+
+    h1.hero-title {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: -2px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-light), #67e8f9);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--muted); text-align: center;
+      max-width: 600px; line-height: 1.7; margin-bottom: 36px;
+    }
+
+    h2.section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; margin-bottom: 8px; text-align: center;
+    }
+    .underline-bar {
+      width: 60px; height: 3px;
+      background: var(--emerald);
+      border-radius: 4px; margin: 0 auto 36px;
+      box-shadow: 0 0 14px var(--emerald);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 32px;
+      transition: border-color .25s;
+    }
+    .card:hover { border-color: rgba(16,185,129,.3); }
+
+    /* ── SLIDE 1 ── HERO */
+    .hero-meta {
+      display: flex; gap: 24px; flex-wrap: wrap; justify-content: center;
+    }
+    .meta-chip {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 20px;
+      font-size: 14px; color: var(--muted);
+    }
+    .meta-chip .icon { font-size: 18px; }
+
+    /* ── SLIDE 2 ── SKILLS */
+    .skills-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 18px; width: 100%; max-width: 860px;
+    }
+    .skill-cat h3 {
+      font-size: 15px; font-weight: 600; margin-bottom: 14px;
+      color: var(--text); display: flex; align-items: center; gap: 8px;
+    }
+    .skill-cat h3 .cat-icon { font-size: 17px; }
+    .skill-row { margin-bottom: 12px; }
+    .skill-label {
+      display: flex; justify-content: space-between;
+      font-size: 12px; color: var(--muted); margin-bottom: 5px;
+    }
+    .skill-label b { color: var(--text); font-weight: 500; }
+    .bar-track {
+      height: 6px; background: rgba(255,255,255,.06);
+      border-radius: 6px; overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 6px;
+      background: linear-gradient(90deg, var(--emerald), var(--emerald-light));
+      width: 0; transition: width 1s cubic-bezier(.4,0,.2,1);
+      box-shadow: 0 0 8px rgba(16,185,129,.4);
+    }
+
+    /* ── SLIDE 3 ── PROJECTS */
+    .projects-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 22px; width: 100%; max-width: 900px;
+    }
+    .proj-card { display: flex; flex-direction: column; }
+    .proj-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .proj-icon { font-size: 32px; }
+    .proj-links { display: flex; gap: 10px; }
+    .proj-link {
+      font-size: 12px; padding: 4px 12px;
+      border: 1px solid var(--border); border-radius: 6px;
+      color: var(--muted); text-decoration: none;
+      transition: all .2s; font-family: 'JetBrains Mono', monospace;
+    }
+    .proj-link:hover { border-color: var(--emerald); color: var(--emerald); }
+    .proj-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .proj-card p { font-size: 13px; color: var(--muted); line-height: 1.65; flex-grow: 1; margin-bottom: 18px; }
+    .tech-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .tech-tag {
+      font-size: 11px; font-family: 'JetBrains Mono', monospace;
+      color: var(--emerald); background: var(--emerald-dim);
+      padding: 3px 10px; border-radius: 5px;
+    }
+
+    /* ── SLIDE 4 ── ACHIEVEMENTS ── */
+    .ach-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 22px; width: 100%; max-width: 860px;
+    }
+    .ach-card { display: flex; gap: 18px; align-items: flex-start; }
+    .ach-icon-box {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; flex-shrink: 0;
+    }
+    .ach-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .ach-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    .edu-items { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 700px; }
+    .edu-item {
+      display: flex; gap: 18px; align-items: center;
+      padding: 18px 24px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 14px;
+    }
+    .edu-icon { font-size: 28px; }
+    .edu-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .edu-item p { font-size: 13px; color: var(--muted); }
+    .edu-badge {
+      margin-left: auto; font-size: 12px;
+      background: var(--emerald-dim); color: var(--emerald-light);
+      border-radius: 6px; padding: 4px 10px; white-space: nowrap;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ── SLIDE 5 ── CLOSING ── */
+    .contact-cards { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .contact-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 28px;
+      display: flex; align-items: center; gap: 12px;
+      font-size: 14px; transition: border-color .25s;
+    }
+    .contact-item:hover { border-color: var(--emerald); }
+    .contact-item .c-icon { font-size: 20px; }
+    .tagline {
+      font-size: 18px; color: var(--muted); text-align: center;
+      margin-top: 24px; font-style: italic;
+    }
+    .cta-row { display: flex; gap: 16px; margin-top: 32px; }
+    .cta-btn {
+      padding: 14px 36px; border-radius: 50px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      font-family: 'Inter', sans-serif; transition: all .25s; border: none;
+    }
+    .cta-btn.primary { background: var(--emerald); color: #fff; }
+    .cta-btn.primary:hover { background: var(--emerald-light); box-shadow: 0 0 24px rgba(16,185,129,.4); }
+    .cta-btn.secondary {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .cta-btn.secondary:hover { border-color: var(--emerald); color: var(--emerald); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      animation: fadeUp .6s cubic-bezier(.4,0,.2,1) forwards;
+    }
+    @keyframes fadeUp { to { opacity:1; transform:translateY(0) } }
+    .d1 { animation-delay: .05s } .d2 { animation-delay: .15s }
+    .d3 { animation-delay: .25s } .d4 { animation-delay: .35s }
+    .d5 { animation-delay: .45s } .d6 { animation-delay: .55s }
+
+    /* ── KEYBOARD HINT ── */
+    .kb-hint {
+      position: fixed; bottom: 74px; right: 32px;
+      font-size: 11px; color: rgba(148,163,184,.4);
+      font-family: 'JetBrains Mono', monospace; z-index: 100;
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+
+<!-- HUD -->
+<div class="timer">⏱ <span id="timer-display">0:00</span></div>
+<div class="slide-num">Slide <span id="cur">1</span> / <span id="tot">5</span></div>
+<div class="progress-bar" id="progress"></div>
+<div class="kb-hint">← → arrow keys to navigate</div>
+
+<!-- ════════════════ SLIDE 1 — HELLO ════════════════ -->
+<div class="deck" id="deck">
+<div class="slide active" id="s0">
+  <div class="badge fade-up d1"><div class="pulse"></div> Available for Opportunities</div>
+  <h1 class="hero-title fade-up d2">Hello, I'm<br><span class="gradient-text">Harsh Raj</span></h1>
+  <p class="subtitle fade-up d3">
+    A 3rd-year B.Tech CSE student passionate about building<br>exceptional full-stack digital experiences.
+  </p>
+  <div class="hero-meta fade-up d4">
+    <div class="meta-chip"><span class="icon">🎓</span> LPU — B.Tech CSE (2023–27)</div>
+    <div class="meta-chip"><span class="icon">📍</span> India</div>
+    <div class="meta-chip"><span class="icon">⚡</span> CGPA 8.2 / 10</div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 2 — SKILLS ════════════════ -->
+<div class="slide" id="s1">
+  <h2 class="section-title fade-up d1">Technical <span class="gradient-text">Skills</span></h2>
+  <div class="underline-bar fade-up d2"></div>
+  <div class="skills-grid fade-up d3">
+    <div class="card skill-cat">
+      <h3><span class="cat-icon">💻</span> Languages</h3>
+      <div class="skill-row"><div class="skill-label"><b>C++</b><span>90%</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
+      <div class="skill-row"><div class="skill-label"><b>JavaScript</b><span>85%</span></div><div class="bar-track"><div class="bar-fill" data-w="85"></div></div></div>
+    </div>
+    <div class="card skill-cat">
+      <h3><span class="cat-icon">🎨</span> Frontend</h3>
+      <div class="skill-row"><div class="skill-label"><b>React / Next.js</b><span>88%</span></div><div class="bar-track"><div class="bar-fill" data-w="88"></div></div></div>
+      <div class="skill-row"><div class="skill-label"><b>Tailwind CSS</b><span>95%</span></div><div class="bar-track"><div class="bar-fill" data-w="95"></div></div></div>
+      <div class="skill-row"><div class="skill-label"><b>HTML / CSS</b><span>95%</span></div><div class="bar-track"><div class="bar-fill" data-w="95"></div></div></div>
+    </div>
+    <div class="card skill-cat">
+      <h3><span class="cat-icon">⚙️</span> Backend</h3>
+      <div class="skill-row"><div class="skill-label"><b>Node.js / Express</b><span>82%</span></div><div class="bar-track"><div class="bar-fill" data-w="82"></div></div></div>
+      <div class="skill-row"><div class="skill-label"><b>MongoDB</b><span>80%</span></div><div class="bar-track"><div class="bar-fill" data-w="80"></div></div></div>
+      <div class="skill-row"><div class="skill-label"><b>REST APIs</b><span>85%</span></div><div class="bar-track"><div class="bar-fill" data-w="85"></div></div></div>
+    </div>
+    <div class="card skill-cat">
+      <h3><span class="cat-icon">🛠</span> Tools</h3>
+      <div class="skill-row"><div class="skill-label"><b>Git</b><span>90%</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
+      <div class="skill-row"><div class="skill-label"><b>GitHub</b><span>85%</span></div><div class="bar-track"><div class="bar-fill" data-w="85"></div></div></div>
+      <div class="skill-row"><div class="skill-label"><b>VS Code</b><span>90%</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 3 — PROJECTS ════════════════ -->
+<div class="slide" id="s2">
+  <h2 class="section-title fade-up d1">Featured <span class="gradient-text">Projects</span></h2>
+  <div class="underline-bar fade-up d2"></div>
+  <div class="projects-grid fade-up d3">
+    <div class="card proj-card">
+      <div class="proj-header">
+        <div class="proj-icon">🏠</div>
+        <div class="proj-links">
+          <a href="https://github.com/Hash-TableX/Home-Services-Booking" target="_blank" class="proj-link">GitHub</a>
+          <a href="https://homeservicesbooking.vercel.app/" target="_blank" class="proj-link">Live ↗</a>
+        </div>
+      </div>
+      <h3>Home-Services-Booking</h3>
+      <p>A scalable backend system for a Home Services platform. Supports user authentication, service management, booking scheduling, and order tracking — a real-world production-grade API.</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Node.js</span>
+        <span class="tech-tag">Express</span>
+        <span class="tech-tag">MongoDB</span>
+        <span class="tech-tag">REST API</span>
+      </div>
+    </div>
+    <div class="card proj-card">
+      <div class="proj-header">
+        <div class="proj-icon">🚀</div>
+        <div class="proj-links">
+          <a href="https://github.com/Hash-TableX/Portfolio" target="_blank" class="proj-link">GitHub</a>
+          <a href="https://harsh-portfolio.vercel.app" target="_blank" class="proj-link">Live ↗</a>
+        </div>
+      </div>
+      <h3>Portfolio Website</h3>
+      <p>This very presentation is about this site! A modern, responsive portfolio built with Next.js, TypeScript &amp; Framer Motion. Features dark mode, smooth scrolling, and dynamic animations.</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Next.js</span>
+        <span class="tech-tag">TypeScript</span>
+        <span class="tech-tag">Tailwind CSS</span>
+        <span class="tech-tag">Framer Motion</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 4 — ACHIEVEMENTS & EDU ════════════════ -->
+<div class="slide" id="s3">
+  <h2 class="section-title fade-up d1">Achievements &amp; <span class="gradient-text">Education</span></h2>
+  <div class="underline-bar fade-up d2"></div>
+  <div class="ach-grid fade-up d3">
+    <div class="card ach-card">
+      <div class="ach-icon-box" style="background:rgba(99,102,241,.12); color:#818cf8;">🏆</div>
+      <div>
+        <h3>Global Rank #250 — LeetCode</h3>
+        <p>Top 250 out of 30,000+ participants in LeetCode Weekly Contest 400. Solved all 4 problems in under 45 minutes.</p>
+      </div>
+    </div>
+    <div class="card ach-card">
+      <div class="ach-icon-box" style="background:rgba(16,185,129,.12); color:#34d399;">⚡</div>
+      <div>
+        <h3>Open Source Contributor</h3>
+        <p>Contributed features and bug fixes to major open-source repositories including React and Tailwind CSS.</p>
+      </div>
+    </div>
+  </div>
+  <div class="edu-items fade-up d4" style="margin-top:22px;">
+    <div class="edu-item">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <h3>B.Tech — Computer Science & Engineering</h3>
+        <p>Lovely Professional University &nbsp;·&nbsp; 2023 – 2027</p>
+      </div>
+      <div class="edu-badge">CGPA 8.2</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-icon">📚</div>
+      <div>
+        <h3>Senior Secondary (Class XII)</h3>
+        <p>Gurukul Vidyapeeth &nbsp;·&nbsp; 2021 – 2023</p>
+      </div>
+      <div class="edu-badge">76%</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 5 — CLOSING ════════════════ -->
+<div class="slide" id="s4">
+  <div class="badge fade-up d1"><div class="pulse"></div> Open to Opportunities</div>
+  <h1 class="hero-title fade-up d2" style="font-size:clamp(2.5rem,6vw,4.5rem)">Let's Build<br><span class="gradient-text">Something Great</span></h1>
+  <p class="subtitle fade-up d3">
+    Thank you for watching! I'm actively looking for internships,<br>freelance projects, and open-source collaborations.
+  </p>
+  <div class="contact-cards fade-up d4">
+    <div class="contact-item"><span class="c-icon">🐙</span><span>github.com/Hash-TableX</span></div>
+    <div class="contact-item"><span class="c-icon">🌐</span><span>harsh-portfolio.vercel.app</span></div>
+    <div class="contact-item"><span class="c-icon">💼</span><span>LinkedIn — Harsh Raj</span></div>
+  </div>
+  <p class="tagline fade-up d5">"Code is my canvas. I build digital experiences that matter."</p>
+  <div class="cta-row fade-up d6">
+    <button class="cta-btn primary" onclick="window.open('https://harsh-portfolio.vercel.app','_blank')">Visit Portfolio ↗</button>
+    <button class="cta-btn secondary" onclick="restartPresentation()">↺ Restart</button>
+  </div>
+</div>
+</div><!-- /deck -->
+
+<!-- NAV -->
+<div class="nav">
+  <button id="prev-btn" onclick="navigate(-1)" disabled>← Prev</button>
+  <div class="dot-row" id="dots"></div>
+  <button id="next-btn" onclick="navigate(1)">Next →</button>
+</div>
+
+<script>
+  const TOTAL = 5;
+  let current = 0;
+  let timerInterval = null;
+  let seconds = 0;
+
+  // Build dots
+  const dotsEl = document.getElementById('dots');
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  }
+
+  function updateHUD() {
+    document.getElementById('cur').textContent = current + 1;
+    document.getElementById('progress').style.width = ((current + 1) / TOTAL * 100) + '%';
+    document.getElementById('prev-btn').disabled = current === 0;
+    document.getElementById('next-btn').disabled = current === TOTAL - 1;
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+  }
+
+  function animateBars(slideEl) {
+    slideEl.querySelectorAll('.bar-fill').forEach(bar => {
+      bar.style.width = '0';
+      setTimeout(() => { bar.style.width = bar.dataset.w + '%'; }, 200);
+    });
+  }
+
+  function reinitSlide(index) {
+    const s = document.getElementById('s' + index);
+    // Re-trigger fade-up by cloning & replacing each .fade-up
+    s.querySelectorAll('.fade-up').forEach(el => {
+      el.style.animation = 'none';
+      el.offsetHeight; // reflow
+      el.style.animation = '';
+    });
+    animateBars(s);
+  }
+
+  function goTo(index) {
+    if (index === current) return;
+    const oldSlide = document.getElementById('s' + current);
+    oldSlide.classList.add('exit');
+    oldSlide.classList.remove('active');
+    setTimeout(() => oldSlide.classList.remove('exit'), 600);
+
+    current = index;
+    const newSlide = document.getElementById('s' + current);
+    newSlide.classList.add('active');
+    reinitSlide(current);
+    updateHUD();
+  }
+
+  function navigate(dir) { goTo(Math.max(0, Math.min(TOTAL - 1, current + dir))); }
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
+  });
+
+  // Timer
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      seconds++;
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      document.getElementById('timer-display').textContent =
+        m + ':' + String(s).padStart(2, '0');
+    }, 1000);
+  }
+
+  function restartPresentation() {
+    clearInterval(timerInterval);
+    seconds = 0;
+    document.getElementById('timer-display').textContent = '0:00';
+    goTo(0);
+    startTimer();
+  }
+
+  // Init first slide bars & timer
+  animateBars(document.getElementById('s0'));
+  startTimer();
+  updateHUD();
+</script>
+</body>
+</html>
